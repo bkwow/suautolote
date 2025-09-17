@@ -14,7 +14,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container-fluid">
             <a class="navbar-brand" href="<?= base_url('/dashboard') ?>">
-                <i class="bi bi-car-front-fill"></i> AutoCrédito SV
+                <i class="bi bi-car-front-fill"></i> SuAutoLote
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
