@@ -187,7 +187,7 @@ $(document).ready(function() {
 
     // Cuando cambia el vehículo, actualizar precio
     $('#vehiculo_id').on('change', function() {
-        const precio = $(this).find(':selected').data('precio') || 0;
+        const precio = parseFloat($(this).find(':selected').data('precio')) || 0;
         $('#precio_vehiculo').val(precio.toFixed(2));
         calcularMontoCredito();
     });
