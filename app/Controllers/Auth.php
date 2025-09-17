@@ -32,7 +32,7 @@ class Auth extends BaseController
                     'isLoggedIn' => true
                 ]);
 
-                return redirect()->to('/dashboard');
+                return redirect()->to('/admin');
             } else {
                 session()->setFlashdata('error', 'Email o contraseña incorrectos');
                 return redirect()->back()->withInput();
@@ -45,7 +45,7 @@ class Auth extends BaseController
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/login');
+        return redirect()->to('/admin');
     }
 
     public function registro()
