@@ -59,7 +59,7 @@ $routes->group('creditos', static function ($routes) {
 // Rutas de ventas
 $routes->group('ventas', static function ($routes) {
     $routes->get('/', 'Ventas::index');
-    $routes->get('crear/(:num)', 'Ventas::crear/$1'); // ID del crédito
+    $routes->get('crear/(:num)', 'Ventas::crear/$1');
     $routes->post('crear/(:num)', 'Ventas::crear/$1');
     $routes->get('ver/(:num)', 'Ventas::ver/$1');
     $routes->get('completar/(:num)', 'Ventas::completar/$1');
@@ -69,8 +69,17 @@ $routes->group('ventas', static function ($routes) {
 $routes->group('pagos', static function ($routes) {
     $routes->get('/', 'Pagos::index');
     $routes->get('credito/(:num)', 'Pagos::porCredito/$1');
-    $routes->get('registrar/(:num)', 'Pagos::registrar/$1'); // ID del pago
+    $routes->get('registrar/(:num)', 'Pagos::registrar/$1');
     $routes->post('registrar/(:num)', 'Pagos::registrar/$1');
     $routes->get('vencidos', 'Pagos::vencidos');
-    $routes->get('generar-cuotas/(:num)', 'Pagos::generarCuotas/$1'); // ID del crédito
+    $routes->get('generar-cuotas/(:num)', 'Pagos::generarCuotas/$1');
+});
+
+// Rutas de reportes
+$routes->group('reportes', static function ($routes) {
+    $routes->get('/', 'Reportes::index');
+    $routes->get('ventas', 'Reportes::ventas');
+    $routes->get('creditos', 'Reportes::creditos');
+    $routes->get('cobranza', 'Reportes::cobranza');
+    $routes->get('inventario', 'Reportes::inventario');
 });

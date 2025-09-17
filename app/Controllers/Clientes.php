@@ -11,121 +11,95 @@ class Clientes extends BaseController
     public function __construct()
     {
         $this->clienteModel = new ClienteModel();
-        helper(['form', 'url']);
     }
 
     public function index()
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
-        }
-
-        $termino = $this->request->getGet('buscar');
-
-        if ($termino) {
-            $clientes = $this->clienteModel->buscarClientes($termino);
-        } else {
-            $clientes = $this->clienteModel->where('activo', true)->findAll();
-        }
-
-        $data = [
-            'clientes' => $clientes,
-            'termino_busqueda' => $termino
-        ];
-
+        $data['clientes'] = $this->clienteModel->where('activo', true)->findAll();
         return view('clientes/index', $data);
     }
 
     public function crear()
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
-        }
-
         if ($this->request->getMethod() == 'POST') {
+            $rules = [
+                'nombres' => 'required|min_length[2]|max_length[50]',
+                'apellidos' => 'required|min_length[2]|max_length[50]',
+                'dui' => 'required|regex_match[/^\d{8}-\d{1}$/]|is_unique[clientes.dui]',
+                'telefono' => 'required|regex_match[/^\d{4}-\d{4}$/]',
+                'email' => 'permit_empty|valid_email',
+                'direccion' => 'required|min_length[10]|max_length[255]'
+            ];
+
+            if (!$this->validate($rules)) {
+                return view('clientes/crear', ['validation' => $this->validator]);
+            }
+
             $data = [
                 'nombres' => $this->request->getPost('nombres'),
                 'apellidos' => $this->request->getPost('apellidos'),
                 'dui' => $this->request->getPost('dui'),
-                'nit' => $this->request->getPost('nit'),
                 'telefono' => $this->request->getPost('telefono'),
                 'email' => $this->request->getPost('email'),
                 'direccion' => $this->request->getPost('direccion'),
-                'fecha_nacimiento' => $this->request->getPost('fecha_nacimiento'),
-                'estado_civil' => $this->request->getPost('estado_civil'),
-                'profesion' => $this->request->getPost('profesion'),
-                'empresa_trabajo' => $this->request->getPost('empresa_trabajo'),
-                'ingresos_mensuales' => $this->request->getPost('ingresos_mensuales'),
-                'referencias_personales' => $this->request->getPost('referencias_personales'),
-                'referencias_familiares' => $this->request->getPost('referencias_familiares')
+                'activo' => true
             ];
 
             if ($this->clienteModel->save($data)) {
-                session()->setFlashdata('success', 'Cliente registrado exitosamente');
+                session()->setFlashdata('success', 'Cliente creado exitosamente');
                 return redirect()->to('/clientes');
             } else {
-                $data['validation'] = $this->clienteModel->errors();
+                session()->setFlashdata('error', 'Error al crear cliente');
             }
         }
 
-        return view('clientes/crear', $data ?? []);
+        return view('clientes/crear');
     }
 
     public function ver($id)
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
-        }
-
-        $cliente = $this->clienteModel->find($id);
-
-        if (!$cliente) {
+        $data['cliente'] = $this->clienteModel->find($id);
+        if (!$data['cliente']) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Cliente no encontrado');
         }
-
-        $data = [
-            'cliente' => $cliente,
-            'edad' => $this->clienteModel->calcularEdad($id)
-        ];
-
         return view('clientes/ver', $data);
     }
 
     public function editar($id)
     {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
-        }
-
         $cliente = $this->clienteModel->find($id);
-
         if (!$cliente) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Cliente no encontrado');
         }
 
         if ($this->request->getMethod() == 'POST') {
+            $rules = [
+                'nombres' => 'required|min_length[2]|max_length[50]',
+                'apellidos' => 'required|min_length[2]|max_length[50]',
+                'dui' => 'required|regex_match[/^\d{8}-\d{1}$/]|is_unique[clientes.dui,id,' . $id . ']',
+                'telefono' => 'required|regex_match[/^\d{4}-\d{4}$/]',
+                'email' => 'permit_empty|valid_email',
+                'direccion' => 'required|min_length[10]|max_length[255]'
+            ];
+
+            if (!$this->validate($rules)) {
+                return view('clientes/editar', ['validation' => $this->validator, 'cliente' => $cliente]);
+            }
+
             $data = [
                 'nombres' => $this->request->getPost('nombres'),
                 'apellidos' => $this->request->getPost('apellidos'),
                 'dui' => $this->request->getPost('dui'),
-                'nit' => $this->request->getPost('nit'),
                 'telefono' => $this->request->getPost('telefono'),
                 'email' => $this->request->getPost('email'),
-                'direccion' => $this->request->getPost('direccion'),
-                'fecha_nacimiento' => $this->request->getPost('fecha_nacimiento'),
-                'estado_civil' => $this->request->getPost('estado_civil'),
-                'profesion' => $this->request->getPost('profesion'),
-                'empresa_trabajo' => $this->request->getPost('empresa_trabajo'),
-                'ingresos_mensuales' => $this->request->getPost('ingresos_mensuales'),
-                'referencias_personales' => $this->request->getPost('referencias_personales'),
-                'referencias_familiares' => $this->request->getPost('referencias_familiares')
+                'direccion' => $this->request->getPost('direccion')
             ];
 
             if ($this->clienteModel->update($id, $data)) {
                 session()->setFlashdata('success', 'Cliente actualizado exitosamente');
                 return redirect()->to('/clientes');
             } else {
-                $data['validation'] = $this->clienteModel->errors();
+                session()->setFlashdata('error', 'Error al actualizar cliente');
             }
         }
 
@@ -134,18 +108,19 @@ class Clientes extends BaseController
 
     public function buscar()
     {
-        if (!session()->get('isLoggedIn')) {
-            return $this->response->setJSON(['error' => 'No autorizado']);
+        $termino = $this->request->getGet('q');
+        if ($termino) {
+            $data['clientes'] = $this->clienteModel
+                ->like('nombres', $termino)
+                ->orLike('apellidos', $termino)
+                ->orLike('dui', $termino)
+                ->where('activo', true)
+                ->findAll();
+        } else {
+            $data['clientes'] = [];
         }
 
-        $termino = $this->request->getGet('termino');
-
-        if (strlen($termino) < 3) {
-            return $this->response->setJSON([]);
-        }
-
-        $clientes = $this->clienteModel->buscarClientes($termino);
-
-        return $this->response->setJSON($clientes);
+        $data['termino'] = $termino;
+        return view('clientes/buscar', $data);
     }
 }
