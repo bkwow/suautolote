@@ -11,7 +11,7 @@
                     <p class="mb-0">Iniciar Sesión</p>
                 </div>
                 <div class="card-body">
-                    <?= form_open('/auth/login') ?>
+                    <?= form_open('/login') ?>
 
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
@@ -33,7 +33,7 @@
                         <div class="text-center mt-3">
                             <small>
                                 ¿No tienes cuenta? 
-                                <a href="<?= base_url('/auth/registro') ?>">Regístrate aquí</a>
+                                <a href="<?= base_url('/registro') ?>">Regístrate aquí</a>
                             </small>
                         </div>
 

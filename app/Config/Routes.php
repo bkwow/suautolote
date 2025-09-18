@@ -34,15 +34,6 @@ $routes->group('usuario', static function ($routes) {
     $routes->get('reportes', 'Usuario::reportes');
 });
 
-// Rutas de autenticación
-$routes->group('auth', static function ($routes) {
-    $routes->get('login', 'Auth::login');
-    $routes->post('login', 'Auth::login');
-    $routes->get('logout', 'Auth::logout');
-    $routes->get('registro', 'Auth::registro');
-    $routes->post('registro', 'Auth::registro');
-});
-
 // Rutas del área administrativa
 $routes->group('admin', static function ($routes) {
     // Dashboard

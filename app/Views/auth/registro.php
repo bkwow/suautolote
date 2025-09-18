@@ -11,7 +11,7 @@
                     <p class="mb-0">Crear cuenta de acceso al sistema</p>
                 </div>
                 <div class="card-body">
-                    <?= form_open('/auth/registro') ?>
+                    <?= form_open('/registro') ?>
 
                         <?php if (isset($validation)): ?>
                             <div class="alert alert-danger">
@@ -65,7 +65,7 @@
                         </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="<?= base_url('/auth/login') ?>" class="btn btn-secondary">
+                            <a href="<?= base_url('/login') ?>" class="btn btn-secondary">
                                 <i class="bi bi-arrow-left"></i> Volver al Login
                             </a>
                             <button type="submit" class="btn btn-primary">

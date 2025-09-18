@@ -119,7 +119,7 @@
                 <?php endif; ?>
 
                 <div class="text-end">
-                    <a href="<?= base_url('/vehiculos') ?>" class="btn btn-primary btn-sm">
+                    <a href="<?= base_url('/admin/vehiculos') ?>" class="btn btn-primary btn-sm">
                         Ver todos los vehículos
                     </a>
                 </div>
@@ -168,7 +168,7 @@
                 <?php endif; ?>
 
                 <div class="text-end">
-                    <a href="<?= base_url('/creditos') ?>" class="btn btn-primary btn-sm">
+                    <a href="<?= base_url('/admin/creditos') ?>" class="btn btn-primary btn-sm">
                         Ver todos los créditos
                     </a>
                 </div>

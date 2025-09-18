@@ -24,33 +24,38 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/dashboard') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/dashboard') ?>">
                             <i class="bi bi-speedometer2"></i> Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/vehiculos') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/vehiculos') ?>">
                             <i class="bi bi-car-front"></i> Vehículos
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/clientes') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/clientes') ?>">
                             <i class="bi bi-people"></i> Clientes
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/creditos') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/creditos') ?>">
                             <i class="bi bi-credit-card"></i> Créditos
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/ventas') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/ventas') ?>">
                             <i class="bi bi-cart-check"></i> Ventas
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('/pagos') ?>">
+                        <a class="nav-link" href="<?= base_url('/admin/pagos') ?>">
                             <i class="bi bi-cash-coin"></i> Pagos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= base_url('/admin/reportes') ?>">
+                            <i class="bi bi-bar-chart"></i> Reportes
                         </a>
                     </li>
                 </ul>
@@ -63,7 +68,7 @@
                         <ul class="dropdown-menu">
                             <li><span class="dropdown-item-text">Rol: <?= ucfirst(session()->get('rol')) ?></span></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="<?= base_url('/auth/logout') ?>">
+                            <li><a class="dropdown-item" href="<?= base_url('/logout') ?>">
                                 <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
                             </a></li>
                         </ul>
