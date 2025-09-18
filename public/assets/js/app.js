@@ -136,15 +136,18 @@ class AutoFinanceLanding {
     setupEventListeners() {
         // Navigation toggle
         const navToggle = document.getElementById('navToggle');
-        const navMenu = document.querySelector('.nav-menu');
-        
+        const navMenu = document.getElementById('navMenu');
+
         if (navToggle && navMenu) {
             navToggle.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 navToggle.classList.toggle('active');
                 navMenu.classList.toggle('active');
+                console.log('Menu toggled:', navMenu.classList.contains('active'));
             });
+        } else {
+            console.log('Navigation elements not found:', { navToggle: !!navToggle, navMenu: !!navMenu });
         }
 
         // Close mobile menu when clicking on links
@@ -155,8 +158,9 @@ class AutoFinanceLanding {
                 if (href && href.startsWith('#')) {
                     this.smoothScrollTo(href);
                 }
-                navToggle?.classList.remove('active');
-                navMenu?.classList.remove('active');
+                // Close mobile menu
+                if (navToggle) navToggle.classList.remove('active');
+                if (navMenu) navMenu.classList.remove('active');
             });
         });
 
