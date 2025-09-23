@@ -14,9 +14,10 @@
                     <?= form_open('/login') ?>
 
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" 
-                                   value="<?= old('email') ?>" required>
+                            <label for="login" class="form-label">Usuario o Email</label>
+                            <input type="text" class="form-control" id="login" name="login"
+                                   value="<?= old('login') ?>" placeholder="Ingrese su usuario o email" required>
+                            <div class="form-text">Puede usar su nombre de usuario o dirección de email</div>
                         </div>
 
                         <div class="mb-3">

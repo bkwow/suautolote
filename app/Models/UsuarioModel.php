@@ -13,7 +13,7 @@ class UsuarioModel extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = [
-        'nombre', 'email', 'password', 'rol', 'activo'
+        'nombre', 'username', 'email', 'password', 'rol', 'activo'
     ];
 
     // Dates
@@ -25,6 +25,7 @@ class UsuarioModel extends Model
     // Validation
     protected $validationRules = [
         'nombre'   => 'required|min_length[3]|max_length[100]',
+        'username' => 'permit_empty|min_length[3]|max_length[50]|is_unique[usuarios.username,id,{id}]',
         'email'    => 'required|valid_email|is_unique[usuarios.email,id,{id}]',
         'password' => 'required|min_length[6]',
         'rol'      => 'required|in_list[admin,vendedor,cobrador]'
@@ -59,11 +60,19 @@ class UsuarioModel extends Model
         return $data;
     }
 
-    public function verificarCredenciales($email, $password)
+    public function verificarCredenciales($loginField, $password)
     {
-        $usuario = $this->where('email', $email)
+        // First try to find by email
+        $usuario = $this->where('email', $loginField)
                         ->where('activo', true)
                         ->first();
+
+        // If not found by email, try by username
+        if (!$usuario) {
+            $usuario = $this->where('username', $loginField)
+                            ->where('activo', true)
+                            ->first();
+        }
 
         if ($usuario && password_verify($password, $usuario['password'])) {
             unset($usuario['password']);

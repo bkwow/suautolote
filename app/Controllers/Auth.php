@@ -18,10 +18,10 @@ class Auth extends BaseController
     public function login()
     {
         if ($this->request->getMethod() == 'POST') {
-            $email = $this->request->getPost('email');
+            $loginField = $this->request->getPost('login');
             $password = $this->request->getPost('password');
 
-            $usuario = $this->usuarioModel->verificarCredenciales($email, $password);
+            $usuario = $this->usuarioModel->verificarCredenciales($loginField, $password);
 
             if ($usuario) {
                 session()->set([
@@ -34,7 +34,7 @@ class Auth extends BaseController
 
                 return redirect()->to('/admin');
             } else {
-                session()->setFlashdata('error', 'Email o contraseña incorrectos');
+                session()->setFlashdata('error', 'Usuario/Email o contraseña incorrectos');
                 return redirect()->back()->withInput();
             }
         }

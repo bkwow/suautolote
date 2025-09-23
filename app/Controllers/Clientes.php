@@ -40,7 +40,7 @@ class Clientes extends BaseController
             ];
 
             if (!$this->validate($rules)) {
-                return view('clientes/crear', ['validation' => $this->validator]);
+                return redirect()->back()->withInput()->with('validation', $this->validator);
             }
 
             $data = [
@@ -99,7 +99,7 @@ class Clientes extends BaseController
             ];
 
             if (!$this->validate($rules)) {
-                return view('clientes/editar', ['validation' => $this->validator, 'cliente' => $cliente]);
+                return redirect()->back()->withInput()->with('validation', $this->validator);
             }
 
             $data = [
