@@ -125,7 +125,7 @@ class Pagos extends BaseController
                     $this->pagoModel->update($pagoId, ['observaciones' => $observaciones]);
                 }
 
-                return redirect()->to('/pagos/credito/' . $pago['credito_id'])
+                return redirect()->to('/admin/pagos/credito/' . $pago['credito_id'])
                               ->with('success', 'Pago registrado exitosamente');
             } else {
                 $data['error'] = 'Error al registrar el pago';
@@ -164,24 +164,24 @@ class Pagos extends BaseController
         $credito = $this->creditoModel->find($creditoId);
 
         if (!$credito || $credito['estado'] !== 'desembolsado') {
-            return redirect()->to('/creditos')->with('error', 'El crédito debe estar desembolsado');
+            return redirect()->to('/admin/creditos')->with('error', 'El crédito debe estar desembolsado');
         }
 
         // Verificar si ya existen cuotas
         $cuotasExistentes = $this->pagoModel->where('credito_id', $creditoId)->countAllResults();
 
         if ($cuotasExistentes > 0) {
-            return redirect()->to('/pagos/credito/' . $creditoId)
+            return redirect()->to('/admin/pagos/credito/' . $creditoId)
                           ->with('info', 'Las cuotas ya fueron generadas para este crédito');
         }
 
         $fechaInicio = $this->request->getPost('fecha_inicio') ?: date('Y-m-d');
 
         if ($this->pagoModel->generarCuotas($creditoId, $credito['cuota_mensual'], $credito['plazo_meses'], $fechaInicio)) {
-            return redirect()->to('/pagos/credito/' . $creditoId)
+            return redirect()->to('/admin/pagos/credito/' . $creditoId)
                           ->with('success', 'Plan de pagos generado exitosamente');
         } else {
-            return redirect()->to('/creditos/ver/' . $creditoId)
+            return redirect()->to('/admin/creditos/ver/' . $creditoId)
                           ->with('error', 'Error al generar el plan de pagos');
         }
     }

@@ -15,6 +15,9 @@ class Vehiculos extends BaseController
 
     public function index()
     {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+
         $data['vehiculos'] = $this->vehiculoModel->findAll();
         return view('vehiculos/index', $data);
     }

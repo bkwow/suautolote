@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-cash-coin"></i> Gestión de Pagos</h2>
             <div>
-                <a href="<?= base_url('/pagos/vencidos') ?>" class="btn btn-danger">
+                <a href="<?= base_url('/admin/pagos/vencidos') ?>" class="btn btn-danger">
                     <i class="bi bi-exclamation-triangle"></i> Pagos Vencidos
                 </a>
             </div>
@@ -18,7 +18,7 @@
 <!-- Filtros -->
 <div class="card mb-4">
     <div class="card-body">
-        <?= form_open('/pagos', ['method' => 'GET', 'class' => 'row g-3']) ?>
+        <?= form_open('/admin/pagos', ['method' => 'GET', 'class' => 'row g-3']) ?>
             <div class="col-md-3">
                 <label for="estado" class="form-label">Estado</label>
                 <select class="form-select" id="estado" name="estado">
@@ -55,7 +55,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-filter"></i> Filtrar
                     </button>
-                    <a href="<?= base_url('/pagos') ?>" class="btn btn-secondary">
+                    <a href="<?= base_url('/admin/pagos') ?>" class="btn btn-secondary">
                         <i class="bi bi-x-circle"></i> Limpiar
                     </a>
                 </div>
@@ -147,13 +147,13 @@
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
                                     <?php if ($pago['estado'] != 'pagado'): ?>
-                                        <a href="<?= base_url('/pagos/registrar/' . $pago['id']) ?>" 
+                                        <a href="<?= base_url('/admin/pagos/registrar/' . $pago['id']) ?>"
                                            class="btn btn-outline-success" title="Registrar pago">
                                             <i class="bi bi-cash"></i>
                                         </a>
                                     <?php endif; ?>
 
-                                    <a href="<?= base_url('/pagos/credito/' . $pago['credito_id']) ?>" 
+                                    <a href="<?= base_url('/admin/pagos/credito/' . $pago['credito_id']) ?>"
                                        class="btn btn-outline-info" title="Ver plan completo">
                                         <i class="bi bi-calendar"></i>
                                     </a>

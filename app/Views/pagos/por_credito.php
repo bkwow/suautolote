@@ -6,135 +6,80 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-calendar"></i> Plan de Pagos</h2>
-            <div>
-                <a href="<?= base_url('/pagos') ?>" class="btn btn-secondary">
-                    <i class="bi bi-arrow-left"></i> Volver
-                </a>
-                <button class="btn btn-outline-info" onclick="window.print()">
-                    <i class="bi bi-printer"></i> Imprimir
-                </button>
-            </div>
+            <a href="<?= base_url('/admin/pagos') ?>" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver a Pagos
+            </a>
         </div>
     </div>
 </div>
 
-<!-- Información del crédito -->
+<!-- Información del Crédito -->
 <div class="row mb-4">
-    <div class="col-md-8">
+    <div class="col-md-6">
         <div class="card">
             <div class="card-header">
-                <h5>Información del Crédito</h5>
+                <h6>Información del Cliente</h6>
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <p><strong>Cliente:</strong> <?= $credito['nombres'] ?> <?= $credito['apellidos'] ?></p>
-                        <p><strong>DUI:</strong> <?= $credito['dui'] ?></p>
-                        <p><strong>Vehículo:</strong> <?= $credito['marca'] ?> <?= $credito['modelo'] ?> <?= $credito['anio'] ?></p>
-                    </div>
-                    <div class="col-md-6">
-                        <p><strong>Monto del crédito:</strong> $<?= number_format($credito['monto_credito'], 2) ?></p>
-                        <p><strong>Plazo:</strong> <?= $credito['plazo_meses'] ?> meses</p>
-                        <p><strong>Cuota mensual:</strong> $<?= number_format($credito['cuota_mensual'], 2) ?></p>
-                    </div>
-                </div>
+                <p><strong><?= ($credito['nombres'] ?? 'N/A') . ' ' . ($credito['apellidos'] ?? '') ?></strong></p>
+                <p class="text-muted mb-1">DUI: <?= $credito['dui'] ?? 'N/A' ?></p>
+                <p class="text-muted mb-0">Tel: <?= $credito['telefono'] ?? 'N/A' ?></p>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+
+    <div class="col-md-6">
         <div class="card">
             <div class="card-header">
-                <h6>Resumen de Pagos</h6>
+                <h6>Detalles del Crédito</h6>
             </div>
             <div class="card-body">
-                <?php 
-                $pagosPagados = count(array_filter($pagos, fn($p) => $p['estado'] == 'pagado'));
-                $pagosPendientes = count(array_filter($pagos, fn($p) => in_array($p['estado'], ['pendiente', 'vencido'])));
-                $totalPagado = array_sum(array_map(fn($p) => $p['estado'] == 'pagado' ? $p['monto_pagado'] : 0, $pagos));
-                ?>
-                <p><strong>Pagados:</strong> <?= $pagosPagados ?>/<?= count($pagos) ?></p>
-                <p><strong>Pendientes:</strong> <?= $pagosPendientes ?></p>
-                <p><strong>Total pagado:</strong> $<?= number_format($totalPagado, 2) ?></p>
-
-                <div class="progress">
-                    <div class="progress-bar bg-success" role="progressbar" 
-                         style="width: <?= count($pagos) > 0 ? ($pagosPagados / count($pagos)) * 100 : 0 ?>%">
-                        <?= count($pagos) > 0 ? round(($pagosPagados / count($pagos)) * 100) : 0 ?>%
-                    </div>
-                </div>
+                <p><strong>Vehículo:</strong> <?= ($credito['marca'] ?? 'N/A') . ' ' . ($credito['modelo'] ?? '') ?></p>
+                <p><strong>Monto:</strong> $<?= number_format($credito['monto_credito'] ?? 0, 2) ?></p>
+                <p><strong>Cuota:</strong> $<?= number_format($credito['cuota_mensual'] ?? 0, 2) ?></p>
+                <p><strong>Plazo:</strong> <?= ($credito['plazo_meses'] ?? 0) ?> meses</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Plan de pagos -->
+<!-- Plan de Pagos -->
 <div class="card">
     <div class="card-header">
-        <h5>Cronograma de Pagos</h5>
+        <h5>Plan de Pagos</h5>
     </div>
     <div class="card-body">
         <?php if (!empty($pagos)): ?>
             <div class="table-responsive">
                 <table class="table table-hover">
-                    <thead>
+                    <thead class="table-dark">
                         <tr>
-                            <th>Cuota #</th>
+                            <th>#</th>
                             <th>Fecha Vencimiento</th>
-                            <th>Monto Cuota</th>
-                            <th>Mora</th>
+                            <th>Monto</th>
                             <th>Estado</th>
                             <th>Fecha Pago</th>
-                            <th>Monto Pagado</th>
-                            <th>Método</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($pagos as $pago): ?>
-                        <tr class="<?= $pago['estado'] == 'vencido' ? 'table-danger' : ($pago['estado'] == 'pagado' ? 'table-success' : '') ?>">
+                        <tr class="<?= $pago['estado'] == 'pagado' ? 'table-success' : ($pago['estado'] == 'vencido' ? 'table-danger' : '') ?>">
                             <td><strong><?= $pago['numero_cuota'] ?></strong></td>
                             <td><?= date('d/m/Y', strtotime($pago['fecha_vencimiento'])) ?></td>
                             <td>$<?= number_format($pago['monto_cuota'], 2) ?></td>
                             <td>
-                                <?php if ($pago['interes_mora'] > 0): ?>
-                                    <span class="text-danger">$<?= number_format($pago['interes_mora'], 2) ?></span>
-                                <?php else: ?>
-                                    -
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <?php 
-                                $badgeClass = match($pago['estado']) {
-                                    'pendiente' => 'bg-warning',
-                                    'pagado' => 'bg-success',
-                                    'vencido' => 'bg-danger',
-                                    'parcial' => 'bg-info',
-                                    default => 'bg-secondary'
-                                };
-                                ?>
-                                <span class="badge <?= $badgeClass ?>">
+                                <span class="badge <?= $pago['estado'] == 'pagado' ? 'bg-success' : ($pago['estado'] == 'vencido' ? 'bg-danger' : 'bg-warning') ?>">
                                     <?= ucfirst($pago['estado']) ?>
                                 </span>
                             </td>
-                            <td>
-                                <?= $pago['fecha_pago'] ? date('d/m/Y', strtotime($pago['fecha_pago'])) : '-' ?>
-                            </td>
-                            <td>
-                                <?= $pago['monto_pagado'] ? '$' . number_format($pago['monto_pagado'], 2) : '-' ?>
-                            </td>
-                            <td>
-                                <?= $pago['metodo_pago'] ? ucfirst($pago['metodo_pago']) : '-' ?>
-                            </td>
+                            <td><?= $pago['fecha_pago'] ? date('d/m/Y', strtotime($pago['fecha_pago'])) : '-' ?></td>
                             <td>
                                 <?php if ($pago['estado'] != 'pagado'): ?>
-                                    <a href="<?= base_url('/pagos/registrar/' . $pago['id']) ?>" 
-                                       class="btn btn-sm btn-success" title="Registrar pago">
-                                        <i class="bi bi-cash"></i>
+                                    <a href="<?= base_url('/admin/pagos/registrar/' . $pago['id']) ?>"
+                                       class="btn btn-sm btn-success">
+                                        <i class="bi bi-cash"></i> Pagar
                                     </a>
-                                <?php else: ?>
-                                    <span class="text-success">
-                                        <i class="bi bi-check-circle"></i>
-                                    </span>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -146,7 +91,7 @@
             <div class="text-center py-5">
                 <i class="bi bi-calendar-x display-1 text-muted"></i>
                 <h4 class="text-muted mt-3">No hay plan de pagos generado</h4>
-                <p class="text-muted">El plan de pagos se genera automáticamente al completar la venta.</p>
+                <p class="text-muted">Este crédito aún no tiene cuotas generadas</p>
             </div>
         <?php endif; ?>
     </div>

@@ -6,7 +6,7 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-person-plus"></i> Registrar Nuevo Cliente</h2>
-            <a href="<?= base_url('/clientes') ?>" class="btn btn-secondary">
+            <a href="<?= base_url('/admin/clientes') ?>" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Volver
             </a>
         </div>
@@ -20,7 +20,7 @@
                 <h5>Información Personal</h5>
             </div>
             <div class="card-body">
-                <?= form_open('/clientes/crear') ?>
+                <?= form_open('/admin/clientes/crear') ?>
 
                 <?php if (isset($validation)): ?>
                     <div class="alert alert-danger">
