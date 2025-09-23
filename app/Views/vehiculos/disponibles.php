@@ -38,10 +38,10 @@
                                     <td><small><?= $vehiculo['vin'] ?></small></td>
                                     <td>$<?= number_format($vehiculo['precio'], 2) ?></td>
                                     <td>
-                                        <a href="<?= base_url('/vehiculos/ver/' . $vehiculo['id']) ?>" class="btn btn-sm btn-info">
+                                        <a href="<?= base_url('/admin/vehiculos/ver/' . $vehiculo['id']) ?>" class="btn btn-sm btn-info">
                                             <i class="bi bi-eye"></i> Ver
                                         </a>
-                                        <a href="<?= base_url('/creditos/crear?vehiculo_id=' . $vehiculo['id']) ?>" class="btn btn-sm btn-success">
+                                        <a href="<?= base_url('/admin/creditos/crear?vehiculo_id=' . $vehiculo['id']) ?>" class="btn btn-sm btn-success">
                                             <i class="bi bi-plus-circle"></i> Crear Crédito
                                         </a>
                                     </td>
@@ -62,7 +62,7 @@
 
 <div class="row mt-3">
     <div class="col-12">
-        <a href="<?= base_url('/vehiculos') ?>" class="btn btn-secondary">
+        <a href="<?= base_url('/admin/vehiculos') ?>" class="btn btn-secondary">
             <i class="bi bi-arrow-left"></i> Volver a Vehículos
         </a>
     </div>

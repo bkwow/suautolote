@@ -6,7 +6,7 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-car-front"></i> Gestión de Vehículos</h2>
-            <a href="<?= base_url('/vehiculos/crear') ?>" class="btn btn-primary">
+            <a href="<?= base_url('/admin/vehiculos/crear') ?>" class="btn btn-primary">
                 <i class="bi bi-plus-circle"></i> Nuevo Vehículo
             </a>
         </div>
@@ -16,7 +16,7 @@
 <!-- Filtros de búsqueda -->
 <div class="card mb-4">
     <div class="card-body">
-        <?= form_open('/vehiculos', ['method' => 'GET', 'class' => 'row g-3']) ?>
+        <?= form_open('/admin/vehiculos', ['method' => 'GET', 'class' => 'row g-3']) ?>
             <div class="col-md-3">
                 <label for="marca" class="form-label">Marca</label>
                 <input type="text" class="form-control" id="marca" name="marca" 
@@ -46,7 +46,7 @@
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-search"></i> Buscar
                 </button>
-                <a href="<?= base_url('/vehiculos') ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/vehiculos') ?>" class="btn btn-secondary">
                     <i class="bi bi-x-circle"></i> Limpiar
                 </a>
             </div>
@@ -110,16 +110,16 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?= base_url('/vehiculos/ver/' . $vehiculo['id']) ?>" 
+                                    <a href="<?= base_url('/admin/vehiculos/ver/' . $vehiculo['id']) ?>" 
                                        class="btn btn-outline-info" title="Ver detalles">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    <a href="<?= base_url('/vehiculos/editar/' . $vehiculo['id']) ?>" 
+                                    <a href="<?= base_url('/admin/vehiculos/editar/' . $vehiculo['id']) ?>" 
                                        class="btn btn-outline-warning" title="Editar">
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                     <?php if ($vehiculo['estado'] == 'disponible'): ?>
-                                    <a href="<?= base_url('/vehiculos/eliminar/' . $vehiculo['id']) ?>" 
+                                    <a href="<?= base_url('/admin/vehiculos/eliminar/' . $vehiculo['id']) ?>" 
                                        class="btn btn-outline-danger delete-confirm" title="Eliminar">
                                         <i class="bi bi-trash"></i>
                                     </a>
@@ -142,7 +142,7 @@
                         Comienza registrando tu primer vehículo
                     <?php endif; ?>
                 </p>
-                <a href="<?= base_url('/vehiculos/crear') ?>" class="btn btn-primary">
+                <a href="<?= base_url('/admin/vehiculos/crear') ?>" class="btn btn-primary">
                     <i class="bi bi-plus-circle"></i> Registrar Vehículo
                 </a>
             </div>

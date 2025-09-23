@@ -7,11 +7,11 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-car-front"></i> Detalles del Vehículo</h2>
             <div>
-                <a href="<?= base_url('/vehiculos') ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/vehiculos') ?>" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
                 <?php if (in_array(session()->get('rol'), ['admin', 'vendedor'])): ?>
-                <a href="<?= base_url('/vehiculos/editar/' . $vehiculo['id']) ?>" class="btn btn-warning">
+                <a href="<?= base_url('/admin/vehiculos/editar/' . $vehiculo['id']) ?>" class="btn btn-warning">
                     <i class="bi bi-pencil"></i> Editar
                 </a>
                 <?php endif; ?>
@@ -127,7 +127,7 @@
                 <h6>Acciones Disponibles</h6>
                 <div class="d-grid gap-2">
                     <?php if ($vehiculo['estado'] == 'disponible' && in_array(session()->get('rol'), ['admin', 'vendedor'])): ?>
-                        <a href="<?= base_url('/creditos/crear?vehiculo_id=' . $vehiculo['id']) ?>" class="btn btn-primary">
+                        <a href="<?= base_url('/admin/creditos/crear?vehiculo_id=' . $vehiculo['id']) ?>" class="btn btn-primary">
                             <i class="bi bi-credit-card"></i> Crear Crédito
                         </a>
                     <?php endif; ?>
@@ -137,7 +137,7 @@
                     </button>
 
                     <?php if ($vehiculo['estado'] == 'disponible' && session()->get('rol') == 'admin'): ?>
-                        <a href="<?= base_url('/vehiculos/eliminar/' . $vehiculo['id']) ?>" 
+                        <a href="<?= base_url('/admin/vehiculos/eliminar/' . $vehiculo['id']) ?>" 
                            class="btn btn-outline-danger delete-confirm">
                             <i class="bi bi-trash"></i> Eliminar
                         </a>

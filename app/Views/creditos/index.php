@@ -6,7 +6,7 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-credit-card"></i> Gestión de Créditos</h2>
-            <a href="<?= base_url('/creditos/crear') ?>" class="btn btn-primary">
+            <a href="<?= base_url('/admin/creditos/crear') ?>" class="btn btn-primary">
                 <i class="bi bi-plus-circle"></i> Nueva Solicitud
             </a>
         </div>
@@ -16,7 +16,7 @@
 <!-- Filtros -->
 <div class="card mb-4">
     <div class="card-body">
-        <?= form_open('/creditos', ['method' => 'GET', 'class' => 'row g-3']) ?>
+        <?= form_open('/admin/creditos', ['method' => 'GET', 'class' => 'row g-3']) ?>
             <div class="col-md-4">
                 <label for="estado" class="form-label">Filtrar por Estado</label>
                 <select class="form-select" id="estado" name="estado">
@@ -34,7 +34,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-filter"></i> Filtrar
                     </button>
-                    <a href="<?= base_url('/creditos') ?>" class="btn btn-secondary">
+                    <a href="<?= base_url('/admin/creditos') ?>" class="btn btn-secondary">
                         <i class="bi bi-x-circle"></i> Limpiar
                     </a>
                 </div>
@@ -108,20 +108,20 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?= base_url('/creditos/ver/' . $credito['id']) ?>" 
+                                    <a href="<?= base_url('/admin/creditos/ver/' . $credito['id']) ?>" 
                                        class="btn btn-outline-info" title="Ver detalles">
                                         <i class="bi bi-eye"></i>
                                     </a>
 
                                     <?php if ($credito['estado'] == 'pendiente' && in_array(session()->get('rol'), ['admin', 'vendedor'])): ?>
-                                        <a href="<?= base_url('/creditos/aprobar/' . $credito['id']) ?>" 
+                                        <a href="<?= base_url('/admin/creditos/aprobar/' . $credito['id']) ?>" 
                                            class="btn btn-outline-success" title="Aprobar">
                                             <i class="bi bi-check-circle"></i>
                                         </a>
                                     <?php endif; ?>
 
                                     <?php if ($credito['estado'] == 'aprobado' && in_array(session()->get('rol'), ['admin', 'vendedor'])): ?>
-                                        <a href="<?= base_url('/ventas/crear/' . $credito['id']) ?>" 
+                                        <a href="<?= base_url('/admin/ventas/crear/' . $credito['id']) ?>" 
                                            class="btn btn-outline-primary" title="Generar venta">
                                             <i class="bi bi-cart-plus"></i>
                                         </a>
@@ -144,7 +144,7 @@
                         Comienza creando la primera solicitud de crédito
                     <?php endif; ?>
                 </p>
-                <a href="<?= base_url('/creditos/crear') ?>" class="btn btn-primary">
+                <a href="<?= base_url('/admin/creditos/crear') ?>" class="btn btn-primary">
                     <i class="bi bi-plus-circle"></i> Nueva Solicitud
                 </a>
             </div>

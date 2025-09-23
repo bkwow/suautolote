@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-credit-card"></i> Detalles del Crédito</h2>
             <div>
-                <a href="<?= base_url('/creditos') ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/creditos') ?>" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
 
@@ -21,7 +21,7 @@
                 <?php endif; ?>
 
                 <?php if ($credito['estado'] == 'aprobado' && in_array(session()->get('rol'), ['admin', 'vendedor'])): ?>
-                    <a href="<?= base_url('/ventas/crear/' . $credito['id']) ?>" class="btn btn-primary">
+                    <a href="<?= base_url('/admin/ventas/crear/' . $credito['id']) ?>" class="btn btn-primary">
                         <i class="bi bi-cart-plus"></i> Generar Venta
                     </a>
                 <?php endif; ?>
@@ -182,7 +182,7 @@
                                 </td>
                                 <td>
                                     <?php if ($pago['estado'] != 'pagado'): ?>
-                                        <a href="<?= base_url('/pagos/registrar/' . $pago['id']) ?>" 
+                                        <a href="<?= base_url('/admin/pagos/registrar/' . $pago['id']) ?>" 
                                            class="btn btn-sm btn-outline-success">
                                             <i class="bi bi-cash"></i> Pagar
                                         </a>
@@ -240,7 +240,7 @@
                     </button>
 
                     <?php if (!empty($pagos)): ?>
-                    <a href="<?= base_url('/pagos/credito/' . $credito['id']) ?>" class="btn btn-outline-primary">
+                    <a href="<?= base_url('/admin/pagos/credito/' . $credito['id']) ?>" class="btn btn-outline-primary">
                         <i class="bi bi-calendar"></i> Ver Plan de Pagos
                     </a>
                     <?php endif; ?>
@@ -264,7 +264,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <a href="<?= base_url('/creditos/aprobar/' . $credito['id']) ?>" class="btn btn-success">
+                <a href="<?= base_url('/admin/creditos/aprobar/' . $credito['id']) ?>" class="btn btn-success">
                     <i class="bi bi-check-circle"></i> Confirmar Aprobación
                 </a>
             </div>

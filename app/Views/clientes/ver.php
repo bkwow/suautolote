@@ -7,13 +7,13 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-person"></i> Perfil del Cliente</h2>
             <div>
-                <a href="<?= base_url('/clientes') ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/clientes') ?>" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
-                <a href="<?= base_url('/clientes/editar/' . $cliente['id']) ?>" class="btn btn-warning">
+                <a href="<?= base_url('/admin/clientes/editar/' . $cliente['id']) ?>" class="btn btn-warning">
                     <i class="bi bi-pencil"></i> Editar
                 </a>
-                <a href="<?= base_url('/creditos/crear?cliente_id=' . $cliente['id']) ?>" class="btn btn-success">
+                <a href="<?= base_url('/admin/creditos/crear?cliente_id=' . $cliente['id']) ?>" class="btn btn-success">
                     <i class="bi bi-credit-card"></i> Crear Crédito
                 </a>
             </div>
@@ -191,7 +191,7 @@
 
                 <h6>Acciones Disponibles</h6>
                 <div class="d-grid gap-2">
-                    <a href="<?= base_url('/creditos/crear?cliente_id=' . $cliente['id']) ?>" class="btn btn-success">
+                    <a href="<?= base_url('/admin/creditos/crear?cliente_id=' . $cliente['id']) ?>" class="btn btn-success">
                         <i class="bi bi-credit-card"></i> Solicitar Crédito
                     </a>
 
@@ -200,7 +200,7 @@
                     </button>
 
                     <!-- Historial de créditos si los hay -->
-                    <a href="<?= base_url('/creditos?cliente_id=' . $cliente['id']) ?>" class="btn btn-outline-secondary">
+                    <a href="<?= base_url('/admin/creditos?cliente_id=' . $cliente['id']) ?>" class="btn btn-outline-secondary">
                         <i class="bi bi-clock-history"></i> Ver Historial
                     </a>
                 </div>

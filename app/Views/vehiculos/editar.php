@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-pencil"></i> Editar Vehículo</h2>
             <div>
-                <a href="<?= base_url('/vehiculos/ver/' . $vehiculo['id']) ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/vehiculos/ver/' . $vehiculo['id']) ?>" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
             </div>

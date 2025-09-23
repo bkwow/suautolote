@@ -7,7 +7,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-receipt"></i> Detalles de la Venta</h2>
             <div>
-                <a href="<?= base_url('/ventas') ?>" class="btn btn-secondary">
+                <a href="<?= base_url('/admin/ventas') ?>" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
                 <button class="btn btn-outline-info" onclick="window.print()">
@@ -166,12 +166,12 @@
             <div class="card-body">
                 <div class="d-grid gap-2">
                     <?php if ($venta['estado'] == 'pendiente'): ?>
-                        <a href="<?= base_url('/ventas/completar/' . $venta['id']) ?>" class="btn btn-success">
+                        <a href="<?= base_url('/admin/ventas/completar/' . $venta['id']) ?>" class="btn btn-success">
                             <i class="bi bi-check-circle"></i> Completar Venta
                         </a>
                     <?php endif; ?>
 
-                    <a href="<?= base_url('/pagos/credito/' . $venta['credito_id']) ?>" class="btn btn-outline-primary">
+                    <a href="<?= base_url('/admin/pagos/credito/' . $venta['credito_id']) ?>" class="btn btn-outline-primary">
                         <i class="bi bi-calendar"></i> Ver Plan de Pagos
                     </a>
                 </div>

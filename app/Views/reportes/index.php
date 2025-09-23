@@ -16,7 +16,7 @@
                 <i class="bi bi-cart-check display-4 text-primary"></i>
                 <h5 class="card-title mt-3">Reporte de Ventas</h5>
                 <p class="card-text">Consulta ventas por período, vendedor y estado</p>
-                <a href="<?= base_url('/reportes/ventas') ?>" class="btn btn-primary">
+                <a href="<?= base_url('/admin/reportes/ventas') ?>" class="btn btn-primary">
                     <i class="bi bi-eye"></i> Ver Reporte
                 </a>
             </div>
@@ -29,7 +29,7 @@
                 <i class="bi bi-credit-card display-4 text-success"></i>
                 <h5 class="card-title mt-3">Reporte de Créditos</h5>
                 <p class="card-text">Análisis de solicitudes y aprobaciones de crédito</p>
-                <a href="<?= base_url('/reportes/creditos') ?>" class="btn btn-success">
+                <a href="<?= base_url('/admin/reportes/creditos') ?>" class="btn btn-success">
                     <i class="bi bi-eye"></i> Ver Reporte
                 </a>
             </div>
@@ -42,7 +42,7 @@
                 <i class="bi bi-cash-coin display-4 text-warning"></i>
                 <h5 class="card-title mt-3">Reporte de Cobranza</h5>
                 <p class="card-text">Control de pagos, morosidad y eficiencia</p>
-                <a href="<?= base_url('/reportes/cobranza') ?>" class="btn btn-warning">
+                <a href="<?= base_url('/admin/reportes/cobranza') ?>" class="btn btn-warning">
                     <i class="bi bi-eye"></i> Ver Reporte
                 </a>
             </div>
@@ -55,7 +55,7 @@
                 <i class="bi bi-car-front display-4 text-info"></i>
                 <h5 class="card-title mt-3">Reporte de Inventario</h5>
                 <p class="card-text">Estado y valorización del inventario de vehículos</p>
-                <a href="<?= base_url('/reportes/inventario') ?>" class="btn btn-info">
+                <a href="<?= base_url('/admin/reportes/inventario') ?>" class="btn btn-info">
                     <i class="bi bi-eye"></i> Ver Reporte
                 </a>
             </div>

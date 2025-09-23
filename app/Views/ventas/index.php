@@ -13,7 +13,7 @@
 <!-- Filtros -->
 <div class="card mb-4">
     <div class="card-body">
-        <?= form_open('/ventas', ['method' => 'GET', 'class' => 'row g-3']) ?>
+        <?= form_open('/admin/ventas', ['method' => 'GET', 'class' => 'row g-3']) ?>
             <div class="col-md-4">
                 <label for="estado" class="form-label">Filtrar por Estado</label>
                 <select class="form-select" id="estado" name="estado">
@@ -29,7 +29,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-filter"></i> Filtrar
                     </button>
-                    <a href="<?= base_url('/ventas') ?>" class="btn btn-secondary">
+                    <a href="<?= base_url('/admin/ventas') ?>" class="btn btn-secondary">
                         <i class="bi bi-x-circle"></i> Limpiar
                     </a>
                 </div>
@@ -104,19 +104,19 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?= base_url('/ventas/ver/' . $venta['id']) ?>" 
+                                    <a href="<?= base_url('/admin/ventas/ver/' . $venta['id']) ?>" 
                                        class="btn btn-outline-info" title="Ver detalles">
                                         <i class="bi bi-eye"></i>
                                     </a>
 
                                     <?php if ($venta['estado'] == 'pendiente'): ?>
-                                        <a href="<?= base_url('/ventas/completar/' . $venta['id']) ?>" 
+                                        <a href="<?= base_url('/admin/ventas/completar/' . $venta['id']) ?>" 
                                            class="btn btn-outline-success" title="Completar venta">
                                             <i class="bi bi-check-circle"></i>
                                         </a>
                                     <?php endif; ?>
 
-                                    <a href="<?= base_url('/pagos/credito/' . $venta['credito_id']) ?>" 
+                                    <a href="<?= base_url('/admin/pagos/credito/' . $venta['credito_id']) ?>" 
                                        class="btn btn-outline-primary" title="Ver plan de pagos">
                                         <i class="bi bi-calendar"></i>
                                     </a>
@@ -132,7 +132,7 @@
                 <i class="bi bi-cart-check display-1 text-muted"></i>
                 <h4 class="text-muted mt-3">No se encontraron ventas</h4>
                 <p class="text-muted">Las ventas aparecerán cuando se aprueben y desembolsen los créditos</p>
-                <a href="<?= base_url('/creditos') ?>" class="btn btn-primary">
+                <a href="<?= base_url('/admin/creditos') ?>" class="btn btn-primary">
                     <i class="bi bi-credit-card"></i> Ir a Créditos
                 </a>
             </div>

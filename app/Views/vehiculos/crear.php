@@ -6,7 +6,7 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-car-front"></i> Registrar Nuevo Vehículo</h2>
-            <a href="<?= base_url('/vehiculos') ?>" class="btn btn-secondary">
+            <a href="<?= base_url('/admin/vehiculos') ?>" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Volver
             </a>
         </div>

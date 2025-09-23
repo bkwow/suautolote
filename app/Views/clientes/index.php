@@ -6,7 +6,7 @@
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2><i class="bi bi-people"></i> Gestión de Clientes</h2>
-            <a href="<?= base_url('/clientes/crear') ?>" class="btn btn-primary">
+            <a href="<?= base_url('/admin/clientes/crear') ?>" class="btn btn-primary">
                 <i class="bi bi-person-plus"></i> Nuevo Cliente
             </a>
         </div>
@@ -16,7 +16,7 @@
 <!-- Búsqueda -->
 <div class="card mb-4">
     <div class="card-body">
-        <?= form_open('/clientes', ['method' => 'GET', 'class' => 'row g-3']) ?>
+        <?= form_open('/admin/clientes', ['method' => 'GET', 'class' => 'row g-3']) ?>
             <div class="col-md-10">
                 <label for="buscar" class="form-label">Buscar Cliente</label>
                 <input type="text" class="form-control" id="buscar" name="buscar" 
@@ -91,15 +91,15 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<?= base_url('/clientes/ver/' . $cliente['id']) ?>" 
+                                    <a href="<?= base_url('/admin/clientes/ver/' . $cliente['id']) ?>"
                                        class="btn btn-outline-info" title="Ver detalles">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    <a href="<?= base_url('/clientes/editar/' . $cliente['id']) ?>" 
+                                    <a href="<?= base_url('/admin/clientes/editar/' . $cliente['id']) ?>"
                                        class="btn btn-outline-warning" title="Editar">
                                         <i class="bi bi-pencil"></i>
                                     </a>
-                                    <a href="<?= base_url('/creditos/crear?cliente_id=' . $cliente['id']) ?>" 
+                                    <a href="<?= base_url('/admin/creditos/crear?cliente_id=' . $cliente['id']) ?>"
                                        class="btn btn-outline-success" title="Crear crédito">
                                         <i class="bi bi-credit-card"></i>
                                     </a>
@@ -121,7 +121,7 @@
                         Comienza registrando tu primer cliente
                     <?php endif; ?>
                 </p>
-                <a href="<?= base_url('/clientes/crear') ?>" class="btn btn-primary">
+                <a href="<?= base_url('/admin/clientes/crear') ?>" class="btn btn-primary">
                     <i class="bi bi-person-plus"></i> Registrar Cliente
                 </a>
             </div>
