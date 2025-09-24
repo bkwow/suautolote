@@ -34,8 +34,43 @@ class Vehiculos extends BaseController
                 'estado' => 'required|in_list[disponible,vendido,reservado]'
             ];
 
-            if (!$this->validate($rules)) {
-                return view('vehiculos/crear', ['validation' => $this->validator]);
+            $messages = [
+                'marca' => [
+                    'required' => 'La marca es obligatoria',
+                    'min_length' => 'La marca debe tener al menos 2 caracteres',
+                    'max_length' => 'La marca no puede exceder 50 caracteres'
+                ],
+                'modelo' => [
+                    'required' => 'El modelo es obligatorio',
+                    'min_length' => 'El modelo debe tener al menos 2 caracteres',
+                    'max_length' => 'El modelo no puede exceder 50 caracteres'
+                ],
+                'anio' => [
+                    'required' => 'El año es obligatorio',
+                    'integer' => 'El año debe ser un número entero',
+                    'greater_than' => 'El año debe ser mayor a 1900',
+                    'less_than_equal_to' => 'El año no puede ser mayor al próximo año'
+                ],
+                'vin' => [
+                    'required' => 'El VIN es obligatorio',
+                    'min_length' => 'El VIN debe tener exactamente 17 caracteres',
+                    'max_length' => 'El VIN debe tener exactamente 17 caracteres',
+                    'is_unique' => 'Este VIN ya está registrado'
+                ],
+                'precio' => [
+                    'required' => 'El precio es obligatorio',
+                    'decimal' => 'El precio debe ser un número válido',
+                    'greater_than' => 'El precio debe ser mayor a 0'
+                ],
+                'estado' => [
+                    'required' => 'El estado es obligatorio',
+                    'in_list' => 'Debe seleccionar un estado válido'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
+                session()->setFlashdata('validation', $this->validator);
+                return redirect()->back()->withInput();
             }
 
             $data = [
@@ -50,7 +85,7 @@ class Vehiculos extends BaseController
 
             if ($this->vehiculoModel->save($data)) {
                 session()->setFlashdata('success', 'Vehículo creado exitosamente');
-                return redirect()->to('/vehiculos');
+                return redirect()->to('/admin/vehiculos');
             } else {
                 session()->setFlashdata('error', 'Error al crear vehículo');
             }
@@ -85,8 +120,43 @@ class Vehiculos extends BaseController
                 'estado' => 'required|in_list[disponible,vendido,reservado]'
             ];
 
-            if (!$this->validate($rules)) {
-                return view('vehiculos/editar', ['validation' => $this->validator, 'vehiculo' => $vehiculo]);
+            $messages = [
+                'marca' => [
+                    'required' => 'La marca es obligatoria',
+                    'min_length' => 'La marca debe tener al menos 2 caracteres',
+                    'max_length' => 'La marca no puede exceder 50 caracteres'
+                ],
+                'modelo' => [
+                    'required' => 'El modelo es obligatorio',
+                    'min_length' => 'El modelo debe tener al menos 2 caracteres',
+                    'max_length' => 'El modelo no puede exceder 50 caracteres'
+                ],
+                'anio' => [
+                    'required' => 'El año es obligatorio',
+                    'integer' => 'El año debe ser un número entero',
+                    'greater_than' => 'El año debe ser mayor a 1900',
+                    'less_than_equal_to' => 'El año no puede ser mayor al próximo año'
+                ],
+                'vin' => [
+                    'required' => 'El VIN es obligatorio',
+                    'min_length' => 'El VIN debe tener exactamente 17 caracteres',
+                    'max_length' => 'El VIN debe tener exactamente 17 caracteres',
+                    'is_unique' => 'Este VIN ya está registrado'
+                ],
+                'precio' => [
+                    'required' => 'El precio es obligatorio',
+                    'decimal' => 'El precio debe ser un número válido',
+                    'greater_than' => 'El precio debe ser mayor a 0'
+                ],
+                'estado' => [
+                    'required' => 'El estado es obligatorio',
+                    'in_list' => 'Debe seleccionar un estado válido'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
+                session()->setFlashdata('validation', $this->validator);
+                return redirect()->back()->withInput();
             }
 
             $data = [
@@ -101,7 +171,7 @@ class Vehiculos extends BaseController
 
             if ($this->vehiculoModel->update($id, $data)) {
                 session()->setFlashdata('success', 'Vehículo actualizado exitosamente');
-                return redirect()->to('/vehiculos');
+                return redirect()->to('/admin/vehiculos');
             } else {
                 session()->setFlashdata('error', 'Error al actualizar vehículo');
             }

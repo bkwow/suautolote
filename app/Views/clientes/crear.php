@@ -22,9 +22,9 @@
             <div class="card-body">
                 <?= form_open('/admin/clientes/crear') ?>
 
-                <?php if (isset($validation)): ?>
+                <?php if (session()->getFlashdata('validation')): ?>
                     <div class="alert alert-danger">
-                        <?= $validation->listErrors() ?>
+                        <?= session()->getFlashdata('validation')->listErrors() ?>
                     </div>
                 <?php endif; ?>
 

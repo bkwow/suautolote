@@ -59,7 +59,32 @@ class Auth extends BaseController
                 'rol' => 'required|in_list[vendedor,cobrador]'
             ];
 
-            if (!$this->validate($rules)) {
+            $messages = [
+                'nombre' => [
+                    'required' => 'El nombre es obligatorio',
+                    'min_length' => 'El nombre debe tener al menos 3 caracteres',
+                    'max_length' => 'El nombre no puede exceder 100 caracteres'
+                ],
+                'email' => [
+                    'required' => 'El email es obligatorio',
+                    'valid_email' => 'Debe proporcionar un email válido',
+                    'is_unique' => 'Este email ya está registrado'
+                ],
+                'password' => [
+                    'required' => 'La contraseña es obligatoria',
+                    'min_length' => 'La contraseña debe tener al menos 6 caracteres'
+                ],
+                'confirm_password' => [
+                    'required' => 'Debe confirmar la contraseña',
+                    'matches' => 'Las contraseñas no coinciden'
+                ],
+                'rol' => [
+                    'required' => 'Debe seleccionar un rol',
+                    'in_list' => 'Debe seleccionar un rol válido'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
                 return view('auth/registro', ['validation' => $this->validator]);
             }
 

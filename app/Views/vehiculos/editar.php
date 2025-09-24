@@ -22,11 +22,11 @@
                 <h5>Modificar Información del Vehículo</h5>
             </div>
             <div class="card-body">
-                <?= form_open('/vehiculos/editar/' . $vehiculo['id'], ['enctype' => 'multipart/form-data']) ?>
+                <?= form_open('/admin/vehiculos/editar/' . $vehiculo['id'], ['enctype' => 'multipart/form-data']) ?>
 
-                <?php if (isset($validation)): ?>
+                <?php if (session()->getFlashdata('validation')): ?>
                     <div class="alert alert-danger">
-                        <?= $validation->listErrors() ?>
+                        <?= session()->getFlashdata('validation')->listErrors() ?>
                     </div>
                 <?php endif; ?>
 

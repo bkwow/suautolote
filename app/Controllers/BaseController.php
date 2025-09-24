@@ -24,7 +24,7 @@ class BaseController extends Controller
     protected function checkAuth()
     {
         if (!$this->session->get('isLoggedIn')) {
-            return redirect()->to('/auth/login')->with('error', 'Debe iniciar sesión para continuar');
+            return redirect()->to('/login')->with('error', 'Debe iniciar sesión para continuar');
         }
         return null;
     }
@@ -37,7 +37,7 @@ class BaseController extends Controller
         $rolUsuario = $this->session->get('rol');
 
         if (!empty($rolesPermitidos) && !in_array($rolUsuario, $rolesPermitidos)) {
-            return redirect()->to('/dashboard')->with('error', 'No tiene permisos para acceder a esta sección');
+            return redirect()->to('/admin/dashboard')->with('error', 'No tiene permisos para acceder a esta sección');
         }
 
         return null;
@@ -60,7 +60,7 @@ class BaseController extends Controller
         }
 
         if (!$this->session->get('isLoggedIn')) {
-            return $this->response->setJSON(['error' => 'No autorizado', 'redirect' => '/auth/login']);
+            return $this->response->setJSON(['error' => 'No autorizado', 'redirect' => '/login']);
         }
 
         return null;

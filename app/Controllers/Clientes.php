@@ -31,16 +31,55 @@ class Clientes extends BaseController
             $rules = [
                 'nombres' => 'required|min_length[2]|max_length[100]',
                 'apellidos' => 'required|min_length[2]|max_length[100]',
-                'dui' => 'required|regex_match[/^\d{8}-\d{1}$/]|is_unique[clientes.dui]',
-                'telefono' => 'required|regex_match[/^[267]\d{3}-\d{4}$/]',
+                'dui' => 'required|regex_match[/^[0-9]{8}-[0-9]$/]|is_unique[clientes.dui]',
+                'telefono' => 'required|regex_match[/^[267][0-9]{3}-[0-9]{4}$/]',
                 'email' => 'permit_empty|valid_email',
                 'direccion' => 'required|min_length[10]|max_length[255]',
                 'fecha_nacimiento' => 'required|valid_date',
                 'estado_civil' => 'required|in_list[soltero,casado,divorciado,viudo]'
             ];
 
-            if (!$this->validate($rules)) {
-                return redirect()->back()->withInput()->with('validation', $this->validator);
+            $messages = [
+                'nombres' => [
+                    'required' => 'Los nombres son obligatorios',
+                    'min_length' => 'Los nombres deben tener al menos 2 caracteres',
+                    'max_length' => 'Los nombres no pueden exceder 100 caracteres'
+                ],
+                'apellidos' => [
+                    'required' => 'Los apellidos son obligatorios',
+                    'min_length' => 'Los apellidos deben tener al menos 2 caracteres',
+                    'max_length' => 'Los apellidos no pueden exceder 100 caracteres'
+                ],
+                'dui' => [
+                    'required' => 'El DUI es obligatorio',
+                    'regex_match' => 'El DUI debe tener el formato 00000000-0 (8 números, guión, 1 número)',
+                    'is_unique' => 'Este DUI ya está registrado en el sistema'
+                ],
+                'telefono' => [
+                    'required' => 'El teléfono es obligatorio',
+                    'regex_match' => 'El teléfono debe iniciar con 2, 6 o 7 y tener el formato 0000-0000'
+                ],
+                'email' => [
+                    'valid_email' => 'Debe proporcionar un email válido'
+                ],
+                'direccion' => [
+                    'required' => 'La dirección es obligatoria',
+                    'min_length' => 'La dirección debe tener al menos 10 caracteres',
+                    'max_length' => 'La dirección no puede exceder 255 caracteres'
+                ],
+                'fecha_nacimiento' => [
+                    'required' => 'La fecha de nacimiento es obligatoria',
+                    'valid_date' => 'Debe proporcionar una fecha válida'
+                ],
+                'estado_civil' => [
+                    'required' => 'El estado civil es obligatorio',
+                    'in_list' => 'Debe seleccionar un estado civil válido'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
+                session()->setFlashdata('validation', $this->validator);
+                return redirect()->back()->withInput();
             }
 
             $data = [
@@ -90,16 +129,47 @@ class Clientes extends BaseController
 
         if ($this->request->getMethod() == 'POST') {
             $rules = [
-                'nombres' => 'required|min_length[2]|max_length[50]',
-                'apellidos' => 'required|min_length[2]|max_length[50]',
-                'dui' => 'required|regex_match[/^\d{8}-\d{1}$/]|is_unique[clientes.dui,id,' . $id . ']',
-                'telefono' => 'required|regex_match[/^\d{4}-\d{4}$/]',
+                'nombres' => 'required|min_length[2]|max_length[100]',
+                'apellidos' => 'required|min_length[2]|max_length[100]',
+                'dui' => 'required|regex_match[/^[0-9]{8}-[0-9]$/]|is_unique[clientes.dui,id,' . $id . ']',
+                'telefono' => 'required|regex_match[/^[267][0-9]{3}-[0-9]{4}$/]',
                 'email' => 'permit_empty|valid_email',
                 'direccion' => 'required|min_length[10]|max_length[255]'
             ];
 
-            if (!$this->validate($rules)) {
-                return redirect()->back()->withInput()->with('validation', $this->validator);
+            $messages = [
+                'nombres' => [
+                    'required' => 'Los nombres son obligatorios',
+                    'min_length' => 'Los nombres deben tener al menos 2 caracteres',
+                    'max_length' => 'Los nombres no pueden exceder 100 caracteres'
+                ],
+                'apellidos' => [
+                    'required' => 'Los apellidos son obligatorios',
+                    'min_length' => 'Los apellidos deben tener al menos 2 caracteres',
+                    'max_length' => 'Los apellidos no pueden exceder 100 caracteres'
+                ],
+                'dui' => [
+                    'required' => 'El DUI es obligatorio',
+                    'regex_match' => 'El DUI debe tener el formato 00000000-0 (8 números, guión, 1 número)',
+                    'is_unique' => 'Este DUI ya está registrado en el sistema'
+                ],
+                'telefono' => [
+                    'required' => 'El teléfono es obligatorio',
+                    'regex_match' => 'El teléfono debe iniciar con 2, 6 o 7 y tener el formato 0000-0000'
+                ],
+                'email' => [
+                    'valid_email' => 'Debe proporcionar un email válido'
+                ],
+                'direccion' => [
+                    'required' => 'La dirección es obligatoria',
+                    'min_length' => 'La dirección debe tener al menos 10 caracteres',
+                    'max_length' => 'La dirección no puede exceder 255 caracteres'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
+                session()->setFlashdata('validation', $this->validator);
+                return redirect()->back()->withInput();
             }
 
             $data = [
